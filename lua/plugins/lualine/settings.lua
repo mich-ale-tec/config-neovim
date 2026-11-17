@@ -1,6 +1,7 @@
 require("lualine").setup({
 	options = {
-		theme = "gruvbox",
 		globalstatus = true,
+		section_separators = { left = "", right = "" },
+		component_separators = { left = "", right = "" },
 	},
 })

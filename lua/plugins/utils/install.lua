@@ -41,4 +41,13 @@ return {
 	iluminate = {
 		"RRethy/vim-illuminate",
 	},
+	showkeys = {
+		"nvzone/showkeys",
+		cmd = "ShowkeysToggle",
+		opts = {
+			position = "top-right",
+			show_count = true,
+		},
+	},
+	templatestring = { "axelvc/template-string.nvim" },
 }

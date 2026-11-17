@@ -15,7 +15,7 @@ vim.opt.rtp:prepend(lazypath)
 local lsp = require("plugins.lsp.install")
 local telescope = require("plugins.telescope.install")
 local blink = require("plugins.blink.install")
-local gruvbox = require("plugins.gruvbox.install")
+local theme = require("plugins.gruvbox.install")
 local lualine = require("plugins.lualine.install")
 local indent = require("plugins.indent.install")
 local flash = require("plugins.flash.install")
@@ -33,6 +33,7 @@ local testing = require("plugins.testing.install")
 local grugfar = require("plugins.grugfar.install")
 
 require("lazy").setup({
+	theme,
 	lsp.nvim,
 	lsp.mason,
 	lsp.trouble,
@@ -41,7 +42,6 @@ require("lazy").setup({
 	telescope.main,
 	telescope.fzf,
 	blink,
-	gruvbox,
 	lualine,
 	indent.main,
 	flash.main,
@@ -65,6 +65,8 @@ require("lazy").setup({
 	utils.todo,
 	utils.autotag,
 	utils.iluminate,
+	utils.showkeys,
+	utils.templatestring,
 	sesion.save,
     wichkey,
     conform,
@@ -80,15 +82,14 @@ require("lazy").setup({
 	checker = { enabled = false },
 })
 
+require("plugins.gruvbox.settings")
 require("plugins.lualine.settings")
 require("plugins.indent.settings")
 require("plugins.wichkey.settings")
-require("plugins.gruvbox.settings")
 require("plugins.lsp.settings")
 require("plugins.telescope.luasnip")
 require("plugins.git.signs")
 require("plugins.conform.settings")
-require("plugins.utils.fold")
 require("plugins.flash.keymaps")
 require("plugins.telescope.settings")
 require("plugins.bufferline.settings")
@@ -100,4 +101,6 @@ require("plugins.bufferline.keymaps")
 require("plugins.sesion.settings")
 require("plugins.testing.keymaps")
 require("plugins.grugfar.keymaps")
+require("plugins.utils.fold")
+require("plugins.utils.template")
 
