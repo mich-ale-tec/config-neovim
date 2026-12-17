@@ -3,14 +3,6 @@ vim.g.maplocalleader = "\\"
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
----@param opts vim.keymap.set.Opts
----@param descripcion string
-_G.wraperDescription = function(opts, descripcion)
-	return vim.tbl_extend("force", opts, {
-		desc = descripcion,
-	})
-end
-
 -- =========================
 -- FUNCTIONS
 -- =========================
@@ -20,7 +12,7 @@ end
 -- =========================
 -- BASICO
 -- =========================
-map("n", "<Leader>w", "<cmd>w<CR>", wraperDescription(opts, "Save"))
+map("n", "<leader>w", "<cmd>w<CR>", wraperDescription(opts, "Save"))
 map("n", "<leader>q", "<cmd>q<CR>", wraperDescription(opts, "Close"))
 map("n", "<leader>-", clearSearchHighlight, wraperDescription(opts, "Clear Search Highlight"))
 -- =========================
@@ -32,13 +24,6 @@ map("n", "<S-h>", ":BufferLineCyclePrev<CR>", wraperDescription(opts, "Back Buff
 -- EDICION
 -- =========================
 map("i", "jk", "<ESC>", opts)
--- =========================
--- VENTANAS
--- =========================
-map("n", "<M-j>", ":resize -2<CR>", opts)
-map("n", "<M-k>", ":resize +2<CR>", opts)
-map("n", "<M-h>", ":vertical resize -2<CR>", opts)
-map("n", "<M-l>", ":vertical resize +2<CR>", opts)
 -- =========================
 -- TREE
 -- =========================

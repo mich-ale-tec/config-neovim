@@ -6,6 +6,12 @@ local autocmd = vim.api.nvim_create_autocmd
 -- =========================
 local general = augroup("General", { clear = true })
 
+vim.filetype.add({
+	extension = {
+		ejs = "ejs",
+	},
+})
+
 autocmd("BufReadPost", {
 	group = general,
 	callback = function(args)
@@ -18,7 +24,10 @@ autocmd("BufReadPost", {
 autocmd("FileType", {
 	callback = function(args)
 		if pcall(vim.treesitter.start, args.buf) then
-			vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+			if lang and vim.treesitter.query.get(lang, "indents") then
+				vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end
 		end
 	end,
 })

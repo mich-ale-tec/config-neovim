@@ -31,6 +31,7 @@ local wichkey = require("plugins.wichkey.install")
 local conform = require("plugins.conform.install")
 local testing = require("plugins.testing.install")
 local grugfar = require("plugins.grugfar.install")
+local snacks = require("plugins.snacks.install")
 
 require("lazy").setup({
 	theme,
@@ -47,7 +48,6 @@ require("lazy").setup({
 	flash.main,
 	tmux.main,
 	explorer.oil,
-	explorer.snacks,
 	git.fugitive,
 	git.diffview,
 	git.signs,
@@ -72,6 +72,7 @@ require("lazy").setup({
     conform,
     grugfar,
 	noice.main,
+    snacks,
     -- Probando plugins
     testing.devlua,
     testing.yanki,
@@ -104,4 +105,5 @@ require("plugins.testing.keymaps")
 require("plugins.grugfar.keymaps")
 require("plugins.utils.fold")
 require("plugins.utils.template")
+require("plugins.snacks.keymaps")
 

@@ -35,6 +35,14 @@ conform.setup({
 		sh = { "shfmt" },
 		ruby = { "rubocop" },
 		perl = { "perltidy" },
+		ejs = { "js_beautify_ejs" },
+	},
+	formatters = {
+		js_beautify_ejs = {
+			command = "js-beautify",
+			args = { "--type", "html", "--templating", "erb", "--indent-size", "2", "-" },
+			stdin = true,
+		},
 	},
 	default_format_opts = { lsp_format = "fallback" },
 
